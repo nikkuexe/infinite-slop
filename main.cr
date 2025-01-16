@@ -32,7 +32,7 @@ struct Template
 
   @tokens = [] of Token
 
-  alias Token = Template | Literal | RandFile | Repeat | ForkRNG | HTMLFunc | SlugFunc
+  alias Token = Template | Literal | RandFile | Repeat | ForkRNG | HTMLFunc | SlugFunc | UCFirstFunc
 
   struct Literal
     def initialize(@str : String)
@@ -76,7 +76,7 @@ struct Template
     end
 
     def read(slice : Bytes)
-      raise "HTMLFilter is write-only"
+      raise "Filter is write-only"
     end
 
     def write(slice : Bytes) : Nil
@@ -94,24 +94,25 @@ struct Template
   end
 
   class SlugFilter < IO
+    @haschr = 0
+
     def initialize(@raw : IO)
     end
 
     def read(slice : Bytes)
-      raise "SlugFilter is write-only"
+      raise "Filter is write-only"
     end
 
     def write(slice : Bytes) : Nil
       # XXX: This function is crap, slow and doesn't do unicode.
-      haschr = false
       slice.each do |b|
         case b
         when 0x30...0x39, 0x41...0x5a, 0x61...0x7a # 0-9A-Za-z
+          @raw.write_byte 0x2D if @haschr == 2
           @raw.write_byte b | 0x20 # lowercase
-          haschr = true
+          @haschr = 1
         else
-          @raw.write_byte 0x2D if haschr # '-'
-          haschr = false
+          @haschr = 2 if @haschr == 1
         end
       end
     end
@@ -123,6 +124,37 @@ struct Template
 
     def write(r, io)
       @content.write r, SlugFilter.new io
+    end
+  end
+
+  class UCFirstFilter < IO
+    @done = false
+
+    def initialize(@raw : IO)
+    end
+
+    def read(slice : Bytes)
+      raise "Filter is write-only"
+    end
+
+    # TODO: Unicode & skip non-alpha prefix
+    def write(slice : Bytes) : Nil
+      if !@done && slice.size > 0 && slice[0] >= 0x61 && slice[0] <= 0x7A
+        @raw.write_byte slice[0] & ~0x20
+        @raw.write slice[1..]
+      else
+        @raw.write slice
+      end
+      @done = true
+    end
+  end
+
+  class UCFirstFunc
+    def initialize(@content : Token)
+    end
+
+    def write(r, io)
+      @content.write r, UCFirstFilter.new io
     end
   end
 
@@ -179,6 +211,9 @@ struct Template
           f = m.pre_match
         elsif m = f.match /slug\s+$/
           v = SlugFunc.new v
+          f = m.pre_match
+        elsif m = f.match /ucfirst\s+$/
+          v = UCFirstFunc.new v
           f = m.pre_match
         else
           raise "Parser error at #{loc} offset #{s.offset}"

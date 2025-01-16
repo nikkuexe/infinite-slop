@@ -1,0 +1,9 @@
+ {$sentence}
+ {$sentence}
+ {$sentence}
+ {$sentence}
+ {$sentence}
+ {$sentence}
+ {$sentence}
+ {$sentence}
+ <a href="/{slug forkrng $sentence}">{$sentence}</a>

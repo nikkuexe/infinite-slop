@@ -1,2 +1,8 @@
-I love {$noun}.
-I'm not sure about {$noun}.
+"{ucfirst $verb}" is a verb.
+Can you {$verb} {$determiner} {$noun}?
+Hello {$noun},
+How many {$noun} does it take to {$verb} {$determiner} {$noun}?
+I {$verb} {$determiner} {$noun}.
+I'm not sure I can {$verb} {$determiner} {$noun}.
+Would you mind {$verb} {$determiner} {$noun}?
+{ucfirst $noun} is not edible, but {$noun} might be.

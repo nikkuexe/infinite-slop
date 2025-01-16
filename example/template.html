@@ -1,11 +1,14 @@
-<pre>
-Hello, {$noun}!
-Forkrng: {forkrng $noun} = {forkrng $noun} = {$noun}
-Repeat:{repeat 4 5 <spacenoun}.
-Repeat + forkrng:{repeat 4 5 forkrng <spacenoun}.
-{{ &lt;- bare
-{<inc.html}
-{html <inc.html}
-{html html <inc.html}
-{slug $sentence}
-</pre>
+<!DOCTYPE html>
+<html>
+<head>
+<!-- we're targetting the bad robots; good robots won't have to suffer this tarpit. -->
+<meta name="robots" value="noindex, nofollow">
+<!-- would be nice if the title matched our URL in some way, but whatever -->
+<title>{forkrng $sentence}</title>
+</head>
+<body>
+<!-- same as <title>, thanks to forkrng -->
+<h1>{$sentence}</h1>
+{repeat 1 6 <paragraph}
+</body>
+</html>

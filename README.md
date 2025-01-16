@@ -40,6 +40,7 @@ syntax):
   Each iteration uses a different random seed, use `forkrng` to prevent that.
 - `{html $thing}` - HTML escape.
 - `{slug $thing}` - Slugify.
+- `{ucfirst $thing}` - Uppercase first character.
 - `{forkrng $thing}` - Run thing without modifying the RNG, allowing for the
   same thing to be repeated exactly.
 
