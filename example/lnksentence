@@ -5,5 +5,5 @@
  {$sentence}
  {$sentence}
  {$sentence}
- {$sentence}
+ <em>{$sentence}</em>
  <a href="/{slug forkrng $sentence}">{$sentence}</a>

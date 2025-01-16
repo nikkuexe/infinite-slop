@@ -4,5 +4,5 @@ Hello {$noun},
 How many {$noun} does it take to {$verb} {$determiner} {$noun}?
 I {$verb} {$determiner} {$noun}.
 I'm not sure I can {$verb} {$determiner} {$noun}.
-Would you mind {$verb} {$determiner} {$noun}?
+Would you mind to {$verb} {$determiner} {$noun}?
 {ucfirst $noun} is not edible, but {$noun} might be.

@@ -9,6 +9,8 @@ template-based random string generation approach from the 90's.
 
 (* Actually finite)
 
+[Live demo](https://vndb.org/article/) (WARNING: contains offensive language)
+
 # Usage
 
 Build: `crystal main.cr -o infinite-slop`
