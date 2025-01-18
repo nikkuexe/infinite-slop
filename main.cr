@@ -58,7 +58,7 @@ struct Template
     end
 
     def write(r, io)
-      (0..r.rand @min..@max).each { @content.write r, io }
+      (1..r.rand @min..@max).each { @content.write r, io }
     end
   end
 
