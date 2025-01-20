@@ -1,0 +1,5 @@
+ {ucfirst $woof}{repeat 3 9 $wafwoof}.
+ {ucfirst $woof}{repeat 3 9 $wafwoof}.
+ {ucfirst $woof}{repeat 3 9 $wafwoof}!
+ {ucfirst $woof}{repeat 1 4 $wafwoof},{repeat 3 8 $wafwoof}.
+ {ucfirst $woof}{repeat 3 7 $wafwoof};{repeat 1 4 $wafwoof}.

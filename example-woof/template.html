@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" value="noindex, nofollow">
+    <title>{$woooof}</title>
+    <style>
+        body {{ margin: 40px auto; max-width: 700px; line-height: 1.6; font-size: 18px; color: #444; padding: 0 10px }
+        h1 {{ line-height: 1.2 }
+        menu {{ list-style-type: none; width: 100%; margin: 0; padding: 0; display: flex; justify-content: center }
+        li {{ padding: 0 10px }
+        p, footer {{ margin: 20px 0 }
+        footer {{ text-align: center }
+        footer, footer a {{ font-size: 14px }
+    </style>
+</head>
+<body>
+    <h1>Infinite Woof</h1>
+    <p>{repeat 3 10 $woooof}</p>
+    <p>{repeat 3 10 $woooof}</p>
+    <nav>
+        <menu>
+            <li><a href="/woof/{slug $woof}-{slug $woof}-1">{ucfirst $woof} 1</a></li>
+            <li><a href="/woof/{slug $woof}-{slug $woof}-2">{ucfirst $woof} 2</a></li>
+            <li><a href="/woof/{slug $woof}-{slug $woof}-3">{ucfirst $woof} 3</a></li>
+            <li><a href="/woof/{slug $woof}-{slug $woof}-4">{ucfirst $woof} 4</a></li>
+            <li><a href="/woof/{slug $woof}-{slug $woof}-5">{ucfirst $woof} 5</a></li>
+            <li><a href="/woof/{slug $woof}-{slug $woof}-6">{ucfirst $woof} 6</a></li>
+        </menu>
+    </nav>
+    <footer>
+        「<a href="https://g.blicky.net/infinite-slop.git/about/">Infinite Slop</a>」-waf.
+    </footer>
+</body>
+</html>

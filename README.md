@@ -9,7 +9,8 @@ template-based random string generation approach from the 90's.
 
 (* Actually finite)
 
-[Live demo](https://vndb.org/article/) (WARNING: contains offensive language)
+Live demos: [Woof](https://blicky.net/woof/) (WARNING: contains nonsense) -
+[VNDB](https://vndb.org/article/) (WARNING: contains offensive language)
 
 # Usage
 
@@ -52,6 +53,7 @@ performance.
 # Similar projects
 
 - [Nepenthes](https://zadzmo.org/code/nepenthes/)
+- [Quixotic](https://marcusb.org/hacks/quixotic.html)
 
 # License
 
